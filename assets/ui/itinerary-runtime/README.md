@@ -2,14 +2,14 @@
 
 A small TypeScript library that turns "get to the state this test is about" into a resolved,
 logged plan instead of a hand-copied `beforeEach`. It backs the itinerary layer described in
-[itinerary-layer.md](../../references/ui/itinerary-layer.md) and the Gherkin overlay in
-[bdd-cucumber-layer.md](../../references/ui/bdd-cucumber-layer.md) — read those for the design
+[itinerary-layer.md](../../../references/ui/itinerary-layer.md) and the Gherkin overlay in
+[bdd-cucumber-layer.md](../../../references/ui/bdd-cucumber-layer.md) — read those for the design
 rationale; this file documents the library as a unit: what ships, how to wire it into a frontend,
 and how to run its own tests.
 
 **Prerequisite: the fixture seam must exist first.** Every `fast()` edge implementation is a call
 into a gated backend seam (`cy.seed`, `cy.createAccount` — see
-[fixture-seams.md](../../references/ui/fixture-seams.md)). Without a seam there is nothing for
+[fixture-seams.md](../../../references/ui/fixture-seams.md)). Without a seam there is nothing for
 `fast()` to call, so there is no way to fast-forward the prologue, and the itinerary collapses to
 "every edge is irreducible" — a graph that is technically valid but buys nothing over a plain
 `beforeEach`. Stand up the seam before writing a single `edge()`.
@@ -35,7 +35,7 @@ into a gated backend seam (`cy.seed`, `cy.createAccount` — see
 | `resolve.test.ts` | The planner's own tests — Vitest (Jest-compatible as-is). 17/17 passing as of this writing: the subject floor, override precedence, capability-trumps-preference, deterministic routing, and `subjectMembership`. Run these whenever you touch `resolve.ts`; a graph library that asks teams to trust their tests should trust its own. |
 | `run.ts` | The executor — the ONLY file that enqueues Cypress commands. Logs one `Cypress.log` per hop (edge, resolved mode, reason) plus a route summary, reports irreducible hops instead of silently skipping them, and runs each state's `assert()` after a fast arrival and at the terminal state. |
 | `builder.ts` | The fluent surface: `itinerary()` / `Itinerary`. `.as()`, `.with()`, `.set()` take a `Thunk<T>` (literal or `(ctx) => T`) — never a value captured off a stale `.then()` binding. `.reach()`, `.through()`, `.subject()`, `.forceUi()`/`.forceFast()`. Every method returns a new plan description; **nothing is enqueued until `.run()`**. `.plan(ctx)` resolves without executing — that's what the unit tests and a linter would use. |
-| `cucumber.ts` | The Gherkin overlay: `registerModeParameter()` for the `{mode}` step parameter, `parseTags()` for `@mode:*` / `@ui:*` / `@fast:*` / `@subject:*`, `inferSubject()` (a DEFAULT, never a rule), and `lintSteps()` with its two hard-error lints (`given-without-fast`, `when-in-prologue`). See [bdd-cucumber-layer.md](../../references/ui/bdd-cucumber-layer.md) for the grammar this backs. |
+| `cucumber.ts` | The Gherkin overlay: `registerModeParameter()` for the `{mode}` step parameter, `parseTags()` for `@mode:*` / `@ui:*` / `@fast:*` / `@subject:*`, `inferSubject()` (a DEFAULT, never a rule), and `lintSteps()` with its two hard-error lints (`given-without-fast`, `when-in-prologue`). See [bdd-cucumber-layer.md](../../../references/ui/bdd-cucumber-layer.md) for the grammar this backs. |
 | `index.ts` | Public surface — re-exports everything above. Import from here in application code; import from the individual modules only inside this package's own tests. |
 
 ## Installing into a frontend

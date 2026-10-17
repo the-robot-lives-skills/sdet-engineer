@@ -312,7 +312,7 @@ All reference paths are relative to `references/`.
 
 ### Root
 
-- [INTRODUCTION.md](INTRODUCTION.md) — Consumer I/O contract for this skill (read first)
+- [INTRODUCTION.md](references/INTRODUCTION.md) — Consumer I/O contract for this skill (read first)
 
 ### References
 
