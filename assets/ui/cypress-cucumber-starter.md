@@ -9,7 +9,7 @@ grammar rules the step definitions below follow.
 
 `@badeball/cypress-cucumber-preprocessor` + `@bahmutov/cypress-esbuild-preprocessor` are already
 the house standard — this is the same setup already live in ~14 frontends'
-`cypress.config.ts` (e.g. `Portfolio/WebApps/Eval/codefre.sh/app/frontend/cypress.config.ts`),
+`cypress.config.ts` (e.g. `<monorepo>/apps/<app>/app/frontend/cypress.config.ts`),
 extended here with the itinerary layer wired into `support/e2e.ts`.
 
 ## `cypress.config.ts`
@@ -60,11 +60,11 @@ registerModeParameter(defineParameterType); // enables "…( {mode})" in step te
 /**
  * Clear storage between tests by default — EXCEPT when the graph relies on
  * cy.session-cached Authentik logins (any 'auth'-shaped edge). The portfolio's
- * default beforeEach (see e.g. NoizuPromptLingo/frontend/cypress/support/e2e.ts)
+ * default beforeEach (see e.g. <app>/frontend/cypress/support/e2e.ts)
  * clears cookies/localStorage every test, which fights cy.session and forces a
- * full IdP round-trip regardless of what the itinerary resolved. codefre.sh
+ * full IdP round-trip regardless of what the itinerary resolved. the reference suite \
  * carries the precedent for skipping the clear under AUTH_MODE=authentik
- * (WebApps/Eval/codefre.sh/app/frontend/cypress/support/e2e.ts) — mirrored here.
+ * (an existing app frontend cypress/support/e2e.ts) — mirrored here.
  */
 beforeEach(() => {
   if (String(Cypress.env('AUTH_MODE') || '').toLowerCase() === 'authentik') return;
@@ -93,7 +93,7 @@ cypress/
   support/
     e2e.ts
     commands.ts
-    authentik.ts         # AUTO-SYNCED from Portfolio/shared/cypress-authentik
+    authentik.ts         # AUTO-SYNCED from <monorepo>/shared/cypress-authentik
     seams.ts              # cy.seed / cy.createAccount wrappers
   itinerary-runtime/      # vendored copy of assets/ui/itinerary-runtime/*.ts (or a workspace package)
 ```

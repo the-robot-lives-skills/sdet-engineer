@@ -131,7 +131,7 @@ keeping `resolve.ts` free of `/// <reference types="cypress" />`.
 The portfolio-standard support file clears storage between tests by default:
 
 ```ts
-// e.g. Portfolio/Apps/AI/NoizuPromptLingo/frontend/cypress/support/e2e.ts
+// e.g. <monorepo>/apps/<app>/frontend/cypress/support/e2e.ts
 beforeEach(() => {
   cy.clearCookies();
   cy.clearLocalStorage();
@@ -141,13 +141,13 @@ beforeEach(() => {
 This actively fights `cy.session`-cached Authentik logins, which is exactly what `auth`-shaped
 `fast()` and `ui()` edges rely on (`cy.loginViaAuthentik` caches its session under
 `authentik-<username>-<baseUrl>` in
-`Portfolio/shared/cypress-authentik/src/authentik.support.ts`, restored via `cy.session`'s
+`<monorepo>/shared/cypress-authentik/src/authentik.support.ts`, restored via `cy.session`'s
 `validate()` callback). Clearing cookies/localStorage every test forces a full IdP round-trip on
 every single spec regardless of what the itinerary resolved, which turns a "fast" `auth` edge into
 the slowest possible one and defeats the reason to have graded modes at all.
 
-`codefre.sh` already carries the fix as precedent
-(`Portfolio/WebApps/Eval/codefre.sh/app/frontend/cypress/support/e2e.ts`): it skips the clear when
+an existing suite already carries the fix as precedent
+(`<monorepo>/apps/<app>/app/frontend/cypress/support/e2e.ts`): it skips the clear when
 `AUTH_MODE=authentik`. Do the same in any frontend that installs this runtime and uses
 Authentik-backed edges — either skip the clear under the same `AUTH_MODE` condition, or gate it off
 whenever the graph declares an `auth`-named edge, whichever the frontend's existing support file
@@ -156,13 +156,13 @@ non-session-cached flows; scope the skip to the sessions this runtime actually c
 
 ## If this were promoted to a shared package
 
-`Portfolio/shared/cypress-authentik/` is the existing precedent for portfolio-wide Cypress code
+`<monorepo>/shared/cypress-authentik/` is the existing precedent for portfolio-wide Cypress code
 that individual frontends cannot simply `npm install` from a private registry: the source of truth
-lives at `Portfolio/shared/cypress-authentik/src/authentik.support.ts`, and
+lives at `<monorepo>/shared/cypress-authentik/src/authentik.support.ts`, and
 `scripts/sync-support.sh` copies it into every frontend listed in `fixtures/sites.json` as
 `<frontendRoot>/cypress/support/authentik.ts`, stamped with an "AUTO-SYNCED … do not edit by hand"
 header. If `itinerary-runtime` ever outgrows copy-per-frontend, it should follow the identical
-shape: a `Portfolio/shared/cypress-itinerary/src/*.ts` source of truth, a `fixtures/sites.json`-style
+shape: a `<monorepo>/shared/cypress-itinerary/src/*.ts` source of truth, a `fixtures/sites.json`-style
 registry of which frontends have adopted it (adoption is graph-shaped, not universal — a frontend's
 `graph.ts` is bespoke even when the runtime under it is shared), and a sync script that stamps the
 same "do not edit — re-run the sync script" header into each frontend's copy. The one part that

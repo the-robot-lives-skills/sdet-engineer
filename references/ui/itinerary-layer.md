@@ -530,8 +530,8 @@ export const test = base.extend<{ cartFilled: void }>({
 
 | Path | What it shows |
 |---|---|
-| `Portfolio/shared/cypress-authentik/src/authentik.support.ts` | The existing `cy.loginViaAuthentik` wrapping `cy.session` — the first `fast()` edge in any monorepo suite adopting this layer |
-| `Portfolio/WebApps/Eval/codefre.sh/app/frontend/cypress/e2e/README.md` | The only written dual-mode flag precedent in the monorepo; read before inventing a second env-var vocabulary |
-| `Portfolio/Apps/AI/NoizuPromptLingo/frontend/cypress` | An existing Cucumber + `data-cy` suite on the house wiring — the realistic target for the Gherkin overlay in `bdd-cucumber-layer.md` |
+| `<monorepo>/shared/cypress-authentik/src/authentik.support.ts` | The existing `cy.loginViaAuthentik` wrapping `cy.session` — the first `fast()` edge in any monorepo suite adopting this layer |
+| `<monorepo>/apps/<app>/app/frontend/cypress/e2e/README.md` | The only written dual-mode flag precedent in the monorepo; read before inventing a second env-var vocabulary |
+| `<monorepo>/apps/<app>/frontend/cypress` | An existing Cucumber + `data-cy` suite on existing wiring — the realistic target for the Gherkin overlay in `bdd-cucumber-layer.md` |
 
 **Siblings in this directory**: `index.md` (the layer rule and the journey budget), `jump-to-sut.md` (the one-hop version of this idea), `fixture-seams.md` (what `fast()` is allowed to call), `step-libraries.md` (what `ui()` is allowed to call, and the builder chain this layer must not become), `network-and-antiflake.md` (the assertion rules invariants obey), `bdd-cucumber-layer.md` (the Gherkin overlay above this layer).

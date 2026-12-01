@@ -1,6 +1,6 @@
 # BDD / Cucumber Layer — The Sentence Carries the Mode
 
-An optional overlay on top of the itinerary layer. Cucumber is already the house standard in this monorepo — `@badeball/cypress-cucumber-preprocessor` + `@bahmutov/cypress-esbuild-preprocessor` are wired into roughly fourteen frontends via each `<app>/app/frontend/cypress.config.ts`. This file does not argue for adopting BDD; it documents how Gherkin and the itinerary layer meet, and how to keep the meeting honest.
+An optional overlay on top of the itinerary layer. Cucumber is already the established standard in this repo — `@badeball/cypress-cucumber-preprocessor` + `@bahmutov/cypress-esbuild-preprocessor` are wired into roughly fourteen frontends via each `<app>/app/frontend/cypress.config.ts`. This file does not argue for adopting BDD; it documents how Gherkin and the itinerary layer meet, and how to keep the meeting honest.
 
 The claim in one line: **the Gherkin sentence already carries the mode**, so a reader of a `.feature` sees the intent without knowing the runtime exists.
 
@@ -326,7 +326,7 @@ The blast-radius test: rename the add-to-cart button and count the files you edi
 
 ## Wiring
 
-Consistent with what the portfolio frontends already run (`Portfolio/Apps/AI/NoizuPromptLingo/frontend/cypress.config.ts`):
+Consistent with what the portfolio frontends already run (`<monorepo>/apps/<app>/frontend/cypress.config.ts`):
 
 ```ts
 // cypress.config.ts
@@ -471,8 +471,8 @@ If you skip it, skip it wholesale — a half-Cucumber suite is the worst of both
 
 | Path | What to take from it |
 |------|---------------------|
-| `Portfolio/Apps/AI/NoizuPromptLingo/frontend/cypress` | A representative wiring against a single app: preprocessors configured in `frontend/cypress.config.ts`, features under `cypress/e2e/features/<domain>/`, step definitions under `cypress/e2e/step_definitions/`, and a per-domain fixture tree |
-| `Portfolio/WebApps/Developer/therobotdrafts.com/app/frontend` | A smaller feature set on the same wiring — useful as the minimum viable shape |
+| `<monorepo>/apps/<app>/frontend/cypress` | A representative wiring against a single app: preprocessors configured in `frontend/cypress.config.ts`, features under `cypress/e2e/features/<domain>/`, step definitions under `cypress/e2e/step_definitions/`, and a per-domain fixture tree |
+| `<monorepo>/apps/<app>/app/frontend` | A smaller feature set on the same wiring — useful as the minimum viable shape |
 
 **Sibling layers**
 
